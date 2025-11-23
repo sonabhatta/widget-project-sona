@@ -1,30 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Metadata -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Page Title</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Variables</title>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400;1,600&display=swap"
-    rel="stylesheet">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e8ecff;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="../css/widget-page.css">
+    .page {
+        max-width: 700px;
+        text-align: center;
+        animation: fadeIn 0.7s ease;
+    }
+
+    h1 {
+        font-size: 32px;
+        font-weight: bold;
+        color: #1e2875;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 17px;
+        color: #333;
+        line-height: 1.4;
+    }
+
+    .widget-box {
+        margin-top: 35px;
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 430px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        animation: popIn 0.6s ease;
+    }
+
+    .display {
+        font-size: 55px;
+        font-weight: bold;
+        color: #1e2875;
+        margin: 10px 0 25px 0;
+        transition: transform 0.25s ease;
+    }
+
+    .display.pop {
+        transform: scale(1.2);
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        background: #1e2875;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #161d63;
+        transform: scale(1.05);
+    }
+
+    input {
+        padding: 12px;
+        width: 80%;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 2px solid #1e2875;
+        margin-bottom: 12px;
+        outline: none;
+        transition: box-shadow 0.2s;
+    }
+
+    input:focus {
+        box-shadow: 0 0 10px rgba(30, 40, 117, 0.4);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0.7); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
 </head>
 
 <body>
-  <script type="module">
-    import { WidgetPage } from "../js/WidgetPage.js";
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const widgetPage = new WidgetPage("widget-page-template", document.body);
-    });
-  </script>
+<div class="page">
+    <h1>Understanding Variables</h1>
+    <p>
+        This widget shows how a variable can store a number and how its value can change.
+        Use the buttons to increase, decrease, or directly set the value of the variable.
+    </p>
+
+    <div class="widget-box">
+        <div id="display" class="display">0</div>
+
+        <div class="button-row">
+            <button onclick="changeValue(-1)">-1</button>
+            <button onclick="changeValue(1)">+1</button>
+        </div>
+
+        <input id="setInput" type="number" placeholder="Enter a number">
+        <br>
+        <button onclick="setValue()">Set Value</button>
+    </div>
+</div>
+
+<script>
+    let counter = 0;
+
+    function animate() {
+        const display = document.getElementById("display");
+        display.classList.add("pop");
+        setTimeout(() => display.classList.remove("pop"), 200);
+    }
+
+    function updateDisplay() {
+        document.getElementById("display").textContent = counter;
+        animate();
+    }
+
+    function changeValue(amount) {
+        counter += amount;
+        updateDisplay();
+    }
+
+    function setValue() {
+        const input = document.getElementById("setInput").value;
+        if (input === "") return;
+        counter = Number(input);
+        updateDisplay();
+    }
+</script>
+
 </body>
-
 </html>
